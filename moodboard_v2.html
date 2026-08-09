@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maso Klouda — Moodboard v2 (vizuální inspirace)</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #0e0e0e;
+    color: #e8e0d5;
+    font-family: 'Georgia', serif;
+  }
+
+  .header {
+    padding: 60px 60px 30px;
+    border-bottom: 1px solid #2a2a2a;
+  }
+  .header h1 {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #4a7c59;
+    margin-bottom: 10px;
+  }
+  .header h2 {
+    font-size: 38px;
+    font-weight: 400;
+    color: #e8e0d5;
+    line-height: 1.1;
+  }
+  .header p {
+    margin-top: 14px;
+    font-size: 13px;
+    color: #555;
+    line-height: 1.7;
+    max-width: 700px;
+  }
+  .header p em { color: #4a7c59; font-style: normal; }
+
+  /* HOW TO USE */
+  .howto {
+    padding: 24px 60px;
+    background: #141414;
+    border-bottom: 1px solid #222;
+    display: flex;
+    gap: 40px;
+    align-items: center;
+  }
+  .howto .icon { font-size: 24px; }
+  .howto p { font-size: 12px; color: #666; line-height: 1.7; }
+  .howto p strong { color: #4a7c59; }
+
+  /* SECTION */
+  .section {
+    padding: 50px 60px 0;
+  }
+  .section-header {
+    display: flex;
+    align-items: flex-end;
+    gap: 20px;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #222;
+  }
+  .section-num {
+    font-size: 48px;
+    font-weight: 400;
+    color: #222;
+    line-height: 1;
+  }
+  .section-info h3 {
+    font-size: 20px;
+    font-weight: 400;
+    color: #e8e0d5;
+    letter-spacing: 0.5px;
+  }
+  .section-info p {
+    font-size: 12px;
+    color: #555;
+    margin-top: 4px;
+    line-height: 1.6;
+    max-width: 600px;
+  }
+
+  /* PHOTO FROM WEB (reference) */
+  .ref-photo {
+    height: 320px;
+    overflow: hidden;
+    margin-bottom: 20px;
+    position: relative;
+  }
+  .ref-photo img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    filter: brightness(0.85);
+  }
+  .ref-label {
+    position: absolute;
+    top: 12px; left: 12px;
+    background: rgba(0,0,0,0.7);
+    color: #999;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border: 1px solid #333;
+  }
+  .ref-caption {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 12px 16px;
+    background: linear-gradient(transparent, rgba(0,0,0,0.8));
+    font-size: 12px;
+    color: #aaa;
+    font-style: italic;
+  }
+
+  /* SEARCH CARDS GRID */
+  .search-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 50px;
+  }
+  .search-card {
+    background: #141414;
+    border: 1px solid #222;
+    padding: 20px 22px;
+    text-decoration: none;
+    display: block;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+  .search-card:hover {
+    border-color: #4a7c59;
+    background: #161e18;
+  }
+  .search-card .platform {
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #4a7c59;
+    margin-bottom: 8px;
+  }
+  .search-card .query {
+    font-size: 14px;
+    color: #e8e0d5;
+    line-height: 1.4;
+    margin-bottom: 10px;
+    font-family: monospace;
+  }
+  .search-card .desc {
+    font-size: 11px;
+    color: #666;
+    line-height: 1.6;
+  }
+  .search-card .arrow {
+    display: inline-block;
+    margin-top: 12px;
+    font-size: 10px;
+    color: #4a7c59;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* VISUAL KEYWORDS */
+  .keywords {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 16px 0 30px;
+  }
+  .kw {
+    border: 1px solid #2a2a2a;
+    color: #666;
+    padding: 5px 14px;
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
+  .kw.active { border-color: #4a7c59; color: #4a7c59; }
+
+  /* INSPIRACE ACCOUNTS */
+  .accounts {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 50px;
+  }
+  .account {
+    background: #141414;
+    border: 1px solid #222;
+    padding: 16px 18px;
+    text-decoration: none;
+    transition: border-color 0.2s;
+  }
+  .account:hover { border-color: #4a7c59; }
+  .account .platform {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #4a7c59;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .account .name {
+    font-size: 14px;
+    color: #e8e0d5;
+    margin-bottom: 4px;
+  }
+  .account .why {
+    font-size: 11px;
+    color: #555;
+    line-height: 1.5;
+  }
+
+  /* QUOTES */
+  .quote-divider {
+    padding: 50px 120px;
+    text-align: center;
+    border-top: 1px solid #1e1e1e;
+    border-bottom: 1px solid #1e1e1e;
+    margin: 10px 0;
+  }
+  .quote-divider p {
+    font-size: 20px;
+    font-style: italic;
+    color: #ccc;
+    line-height: 1.6;
+  }
+  .quote-divider cite {
+    display: block;
+    margin-top: 14px;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #4a7c59;
+    font-style: normal;
+  }
+
+  /* REF GRID */
+  .ref-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3px;
+    height: 300px;
+    margin-bottom: 20px;
+  }
+  .ref-grid .cell { overflow: hidden; position: relative; }
+  .ref-grid img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    filter: brightness(0.82);
+    transition: filter 0.4s;
+  }
+  .ref-grid img:hover { filter: brightness(1); }
+
+  /* FOOTER */
+  .footer {
+    margin-top: 60px;
+    padding: 30px 60px;
+    border-top: 1px solid #1a1a1a;
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #333;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Maso Klouda · Moodboard · Verze 02 · Vizuální inspirace</h1>
+  <h2>Kde hledat —<br>směr pro fotografa</h2>
+  <p>Tenhle moodboard není sbírka stockovek. Je to <em>navigace</em> — kde a co hledat, jaká slova zadat, na které účty se podívat. Každý odkaz se otevře přímo v prohlížeči.</p>
+</div>
+
+<div class="howto">
+  <div class="icon">→</div>
+  <p><strong>Jak pracovat s tímto moodboardem:</strong> Klikni na libovolnou kartu — otevře se Pinterest nebo Instagram přímo s tím hledaným výrazem. Ulož co se ti líbí. Pak to pošli Pepovi jako reference.</p>
+</div>
+
+<!-- ===== SEKCE 1: PORTRÉTY ===== -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">01</div>
+    <div class="section-info">
+      <h3>Portréty — řemeslník v prostoru</h3>
+      <p>Martin, Roman, tým. Člověk v apron, přímý pohled, přirozené prostředí. Zrárna nebo exteriér. Bez pózování.</p>
+    </div>
+  </div>
+
+  <div class="ref-grid">
+    <div class="cell">
+      <img src="crops/kontakt_01.jpg" alt="Martin — z webu">
+      <span class="ref-label">Referenční foto z webu</span>
+    </div>
+    <div class="cell">
+      <img src="crops/homepage_02.jpg" alt="Exteriér — z webu">
+      <span class="ref-label">Referenční foto z webu</span>
+    </div>
+    <div class="cell">
+      <img src="crops/kontakt_02.jpg" alt="Tým — z webu">
+      <span class="ref-label">Referenční foto z webu</span>
+    </div>
+  </div>
+
+  <div class="keywords">
+    <span class="kw active">Tmavý apron</span>
+    <span class="kw active">Přímý pohled do kamery</span>
+    <span class="kw active">Zrárna v pozadí</span>
+    <span class="kw">Přirozené světlo</span>
+    <span class="kw active">Ruce v kapsách nebo zkřížené</span>
+    <span class="kw">Venkovní — západ slunce</span>
+  </div>
+
+  <div class="search-grid">
+    <a class="search-card" href="https://pinterest.com/search/pins/?q=butcher+portrait+dark+apron+cinematic" target="_blank">
+      <div class="platform">Pinterest</div>
+      <div class="query">butcher portrait dark apron cinematic</div>
+      <div class="desc">Portréty řezníků v apron, tmavé prostředí, editorialový přístup</div>
+      <span class="arrow">Otevřít →</span>
+    </a>
+    <a class="search-card" href="https://pinterest.com/search/pins/?q=artisan+butcher+portrait+moody+lighting" target="_blank">
+      <div class="platform">Pinterest</div>
+      <div class="query">artisan butcher portrait moody lighting</div>
+      <div class="desc">Řemeslnický řezník, dramatické světlo, osobnost</div>
+      <span class="arrow">Otevřít →</span>
+    </a>
+    <a class="search-card" href="https://www.instagram.com/explore/search/keyword/?q=butcher+portrait+editorial" target="_blank">
+      <div class="platform">Instagram</div>
+      <div class="query">#butcherportrait #meatcraft</div>
+      <div class="desc">Portréty na Instagramu — živé, autentické, ne stockové</div>
+      <span class="arrow">Otevřít →</span>
+    </a>
+  </div>
+</div>
+
+<!-- ===== SEKCE 2: RUCE & ŘEMESLO ===== -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">02</div>
+    <div class="section-info">
+      <h3>Ruce & řemeslo — nůž, maso, pult</h3>
+      <p>Close-up rukou při práci. Řez, porcování, marbling v detailu. Tmavé pozadí. Preciznost bez showmanství.</p>
+    </div>
+  </div>
+
+  <div class="ref-grid">
+    <div class="cell">
+      <img src="crops/homepage_01.jpg" alt="Ruce s masem — hero">
+      <span class="ref-label">Hlavní motiv webu</span>
+    </div>
+    <div class="cell">
+      <img src="crops/homepage_03.jpg" alt="Práce s masem">
+      <span class="ref-label">Referenční foto z webu</span>
+    </div>
+    <div class="cell">
+      <img src="crops/pribeh_02.jpg" alt="Bourárna">
+      <span class="ref-label">Referenční foto z webu</span>
+    </div>
+  </div>
+
+  <div class="keywords">
+    <span class="kw active">Zvětralé ruce</span>
+    <span class="kw active">Černé rukavice + nůž</span>
+    <span class="kw active">Marbling detail</span>
+    <span class="kw">Dřevěný pult</span>
+    <span class="kw active">Tmavé dramatické světlo</span>
+    <span class="kw">Directionální highlight na mase</span>
+  </div>
+
+  <div class="search-grid">
+    <a class="search-card" href="https://pinterest.com/search/pins/?q=butcher+hands+knife+dark+moody+meat" target="_blank">
+      <div class="platform">Pinterest</div>
+      <div class="query">butcher hands knife dark moody meat</div>
+      <div class="desc">Ruce řezníka s nožem, tmavý editorialový styl</div>
+      <span class="arrow">Otevřít →</span>
+    </a>
+    <a class="search-card" href="https://pinterest.com/search/pins/?q=beef+marbling+close+up+dark+background" target="_blank">
+      <div class="platform">Pinterest</div>
+      <div class="query">beef marbling close up dark background</div>
+      <div class="desc">Detail mramorování masa, tmavé pozadí, luxusní look</div>
+      <span class="arrow">Otevřít →</span>
+    </a>
+    <a class="search-card" href="https://pinterest.com/search/pins/?q=meat+cutting+board+cinematic+food+photography" target="_blank">
+      <div class="platform">Pinterest</div>
+      <div class="query">meat cutting board cinematic food photography</div>
+      <div class="desc">Bourání masa — cinematický přístup, ne food blog styl</div>
+      <span class="arrow">Otevřít →</span>
+    </a>
+  </div>
+</div>
+
+<div class="quote-divider">
+  <p>„Příroda je základ — ale řemeslo je hrdost.<br>A tu jsme se rozhodli postavit do středu."</p>
+  <cite>Maso Klouda · Brand restart 2026</cite>
+</div>
+
+<!-- ===== SEKCE 3: ZRÁRNA ===== -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">03</div>
+    <div class="section-info">
+      <h3>Zrárna — světlo, ticho, řád</h3>
+      <p>Zrárna jako prostor s vlastní atmosférou. Řady zavěšeného masa, teplé industriální světlo, ticho a preciznost.</p>
+    </div>
+  </div>
+
+  <div class="ref-grid">
+    <div class="cell">
+      <img src="crops/pribeh_03.jpg" alt="Zrárna z webu">
+      <span class="ref-label">Referenční foto z webu</span>
+    </div>
+    <div class="cell">
+      <img src="crops/pribeh_04.jpg" alt="Detail masa v zrárně">
+      <span class="ref-label">Referenční foto z webu</span>
+    </div>
+    <div class="cell">
+      <img src="crops/pribeh_05.jpg" alt="Produktový záběr">
+      <span class="ref-label">Referenční foto z webu</span>
+    </div>
+  </div>
+
+  <div class="keywords">
+    <span class="kw active">Zavěšené půlky</span>
+    <span class="kw active">Teplé oranžové světlo</span>
+    <span class="kw active">Hloubka ostrosti — řady mizí</span>
+    <span class="kw">Háky + řetězy</span>
+    <span class="kw active">Vlhkost, mlha, kondenz</span>
+    <span class="kw">Cedulky se daty</span>
+  </div>
+
+  <div class="search-grid">
+    <a class="search-card" href="https://pinterest.com/search/pins/?q=dry+aging+room+beef+hanging+dark+moody" target="_blank">
+      <div class="platform">Pinterest</div>
+      <div class="query">dry aging room beef hanging dark moody</div>
+      <div class="desc">Zrárna — zavěšené maso, tmavé dramatické světlo</div>
+      <span class="arrow">Otevřít →</span>
+    </a>
+    <a class="search-card" href="https://pinterest.com/search/pins/?q=meat+aging+room+atmospheric+photography" target="_blank">
+      <div class="platform">Pinterest</div>
+      <div class="query">meat aging room atmospheric photography</div>
+      <div class="desc">Atmosféra zrárny — mlha, světlo, industriální hloubka</div>
+      <span class="arrow">Otevřít →</span>
+    </a>
+    <a class="search-card" href="https://pinterest.com/search/pins/?q=beef+carcass+hook+cinematic+warm+light" target="_blank">
+      <div class="platform">Pinterest</div>
+      <div class="query">beef carcass hook cinematic warm light</div>
+      <div class="desc">Zavěšené maso na háku — cinematický, teplé světlo</div>
+      <span class="arrow">Otevřít →</span>
+    </a>
+  </div>
+</div>
+
+<!-- ===== SEKCE 4: PŘÍRODA & PŮVOD ===== -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">04</div>
+    <div class="section-info">
+      <h3>Příroda & původ — skot, farma, zlaté světlo</h3>
+      <p>Původ masa — ne dokument, ale pocit. Skot v zlatém světle, člověk a zvíře, venkov bez patosu.</p>
+    </div>
+  </div>
+
+  <div class="ref-grid">
+    <div class="cell">
+      <img src="crops/pribeh_01.jpg" alt="Původ — z webu">
+      <span class="ref-label">Referenční foto z webu</span>
+    </div>
+    <div class="cell">
+      <img src="crops/homepage_04.jpg" alt="Skot — z webu">
+      <span class="ref-label">Referenční foto z webu</span>
+    </div>
+    <div class="cell">
+      <img src="crops/pribeh_06.jpg" alt="Farma — z webu">
+      <span class="ref-label">Referenční foto z webu</span>
+    </div>
+  </div>
+
+  <div class="keywords">
+    <span class="kw active">Zlaté odpolední světlo</span>
+    <span class="kw active">Člověk a zvíře — intimní moment</span>
+    <span class="kw">Highland cattle</span>
+    <span class="kw active">Venkovský dvůr</span>
+    <span class="kw">Louka, mlha ráno</span>
+    <span class="kw active">Nechlubný, tichý záběr</span>
+  </div>
+
+  <div class="search-grid">
+    <a class="search-card" href="https://pinterest.com/search/pins/?q=cattle+farm+golden+hour+portrait+moody" target="_blank">
+      <div class="platform">Pinterest</div>
+      <div class="query">cattle farm golden hour portrait moody</div>
+      <div class="desc">Skot při zlatém světle — ne reklamní, ale autentický pocit</div>
+      <span class="arrow">Otevřít →</span>
+    </a>
+    <a class="search-card" href="https://pinterest.com/search/pins/?q=farmer+cow+documentary+photography+dark" target="_blank">
+      <div class="platform">Pinterest</div>
+      <div class="query">farmer cow documentary photography dark</div>
+      <div class="desc">Farmář a zvíře — dokumentární, intimní, přirozené</div>
+      <span class="arrow">Otevřít →</span>
+    </a>
+    <a class="search-card" href="https://pinterest.com/search/pins/?q=artisan+food+brand+farm+to+table+photography" target="_blank">
+      <div class="platform">Pinterest</div>
+      <div class="query">artisan food brand farm to table photography</div>
+      <div class="desc">Celková estetika farm-to-table brandů — od přírody k talíři</div>
+      <span class="arrow">Otevřít →</span>
+    </a>
+  </div>
+</div>
+
+<!-- ===== SEKCE 5: DRUHÝ SVĚT — VAŘENÍ ===== -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">05</div>
+    <div class="section-info">
+      <h3>Druhý svět — vaření jako rozhovor</h3>
+      <p>Martin s někým vaří. Ne pro kameru. Dva lidé co masu rozumějí — Bůček, Roman, kuchař ve viničním domě. Přirozeně, bez scénáře. Napětí od dvora k talíři.</p>
+    </div>
+  </div>
+
+  <div class="keywords">
+    <span class="kw active">Dva lidé + maso</span>
+    <span class="kw active">Kuchyně nebo viničný dům</span>
+    <span class="kw">Teplo + pára</span>
+    <span class="kw active">Přirozený rozhovor při vaření</span>
+    <span class="kw">Tmavé dřevo, kamenná kuchyně</span>
+    <span class="kw active">Zlaté světlo z okna</span>
+  </div>
+
+  <div class="search-grid">
+    <a class="search-card" href="https://pinterest.com/search/pins/?q=chef+butcher+cooking+together+dark+kitchen" target="_blank">
+      <div class="platform">Pinterest</div>
+      <div class="query">chef butcher cooking together dark kitchen</div>
+      <div class="desc">Dva lidé vaří — tmavá kuchyně, přirozené světlo, řemeslo</div>
+      <span class="arrow">Otevřít →</span>
+    </a>
+    <a class="search-card" href="https://pinterest.com/search/pins/?q=wine+house+kitchen+cooking+natural+light" target="_blank">
+      <div class="platform">Pinterest</div>
+      <div class="query">wine house kitchen cooking natural light</div>
+      <div class="desc">Viniční dům kuchyně — přirozené světlo, dřevo, kamenné stěny</div>
+      <span class="arrow">Otevřít →</span>
+    </a>
+    <a class="search-card" href="https://pinterest.com/search/pins/?q=beef+steak+preparation+rustic+kitchen+cinematic" target="_blank">
+      <div class="platform">Pinterest</div>
+      <div class="query">beef steak preparation rustic kitchen cinematic</div>
+      <div class="desc">Příprava steaku — rustikální kuchyně, cinematický styl</div>
+      <span class="arrow">Otevřít →</span>
+    </a>
+  </div>
+</div>
+
+<!-- ===== INSPIRAČNÍ ÚČTY ===== -->
+<div class="section" style="padding-bottom:50px;">
+  <div class="section-header">
+    <div class="section-num">↗</div>
+    <div class="section-info">
+      <h3>Inspirační účty — sledovat a uložit</h3>
+      <p>Brandy a fotografové jejichž vizuální jazyk je nejblíže Maso Klouda.</p>
+    </div>
+  </div>
+
+  <div class="accounts">
+    <a class="account" href="https://www.instagram.com/explore/search/keyword/?q=dryagedbeef" target="_blank">
+      <div class="platform">Instagram</div>
+      <div class="name">#dryagedbeef</div>
+      <div class="why">Komunita kolem dry-aged masa — autentické záběry ze zráren, bourárny, restaurací</div>
+    </a>
+    <a class="account" href="https://www.instagram.com/explore/search/keyword/?q=butcherphotography" target="_blank">
+      <div class="platform">Instagram</div>
+      <div class="name">#butcherphotography</div>
+      <div class="why">Dokumentární fotografie z řeznických prostorů — světlo, atmosféra, portréty</div>
+    </a>
+    <a class="account" href="https://pinterest.com/search/pins/?q=meat+craft+butcher+brand+identity+photography" target="_blank">
+      <div class="platform">Pinterest</div>
+      <div class="name">meat craft butcher brand</div>
+      <div class="why">Brand identity fotografie pro artisan meat brandy — reference pro celkový vizuální styl</div>
+    </a>
+    <a class="account" href="https://pinterest.com/search/pins/?q=moody+food+photography+dark+editorial+meat" target="_blank">
+      <div class="platform">Pinterest</div>
+      <div class="name">moody food editorial</div>
+      <div class="why">Tmavá editorialová food fotografie — přesně Kloudův vizuální svět</div>
+    </a>
+  </div>
+</div>
+
+<div class="footer">
+  <span>Maso Klouda · Moodboard v2 · Vizuální navigace pro fotografa</span>
+  <span>feopatito studio · Srpen 2026</span>
+</div>
+
+</body>
+</html>
